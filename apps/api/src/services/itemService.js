@@ -1,7 +1,7 @@
 const { notFound, conflict, badRequest } = require('../lib/errors');
 const { validateItem } = require('../lib/validators');
 const { deriveItemStatus } = require('../domain/borrowFlow');
-const { ITEM_STATUS } = require('../models/constants');
+const { ITEM_STATUS } = require('../domain/constants');
 
 function createItemService({ items, borrows, categories }) {
   async function mustFind(id) {

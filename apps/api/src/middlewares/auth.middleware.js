@@ -1,5 +1,5 @@
 const { unauthorized, forbidden } = require('../lib/errors');
-const { ROLES } = require('../models/constants');
+const { ROLES } = require('../domain/constants');
 
 function createAuthMiddleware(authService) {
   async function requireAuth(req, res, next) {

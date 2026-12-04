@@ -1,7 +1,7 @@
 const { notFound, conflict, badRequest } = require('../lib/errors');
 const { validateRole } = require('../lib/validators');
 const { isOverdue } = require('../domain/borrowFlow');
-const { BORROW_STATUS: S, ITEM_STATUS } = require('../models/constants');
+const { BORROW_STATUS: S, ITEM_STATUS } = require('../domain/constants');
 
 function createAdminService({ profiles, items, borrows, authProvider, clock = () => new Date() }) {
   return {

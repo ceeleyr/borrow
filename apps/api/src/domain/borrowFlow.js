@@ -1,4 +1,4 @@
-const { BORROW_STATUS: S, ITEM_STATUS } = require('../models/constants');
+const { BORROW_STATUS: S, ITEM_STATUS } = require('./constants');
 const { toDateString } = require('../lib/dates');
 
 /**

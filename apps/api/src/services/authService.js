@@ -1,6 +1,6 @@
 const { conflict, unauthorized, notFound } = require('../lib/errors');
 const { validateRegister, validateLogin, validateProfileUpdate } = require('../lib/validators');
-const { ROLES } = require('../models/constants');
+const { ROLES } = require('../domain/constants');
 
 function createAuthService({ profiles, authProvider }) {
   return {

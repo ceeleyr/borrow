@@ -1,7 +1,7 @@
 const { notFound, conflict, forbidden } = require('../lib/errors');
 const { validateBorrowRequest, validateAdminNote } = require('../lib/validators');
 const { canTransition, isOverdue, holdsStock } = require('../domain/borrowFlow');
-const { BORROW_STATUS: S, ITEM_STATUS, ACTIVE_BORROW_STATUSES, ROLES } = require('../models/constants');
+const { BORROW_STATUS: S, ITEM_STATUS, ACTIVE_BORROW_STATUSES, ROLES } = require('../domain/constants');
 
 function createBorrowService({ borrows, items, clock = () => new Date() }) {
   const decorate = (r) => (r ? { ...r, is_overdue: isOverdue(r, clock()) } : r);

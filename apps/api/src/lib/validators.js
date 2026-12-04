@@ -1,5 +1,5 @@
 const { badRequest } = require('./errors');
-const { ITEM_CONDITIONS, ROLES, MAX_LOAN_DAYS } = require('../models/constants');
+const { ITEM_CONDITIONS, ROLES, MAX_LOAN_DAYS } = require('../domain/constants');
 const { isValidDateString, isValidDateTimeString, diffDays, addDays, toDateString } = require('./dates');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

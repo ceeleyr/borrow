@@ -1,4 +1,4 @@
-import { isValidDateString, validateLoanDates } from './dates.ts';
+import { validateLoanDates } from './dates.ts';
 import type { ItemCondition } from './status.ts';
 
 export type FormErrors<T extends string = string> = Partial<Record<T, string>>;
@@ -97,6 +97,5 @@ export function validateBorrowForm(v: {
 }): string | null {
   if (!Number.isInteger(v.quantity) || v.quantity < 1) return 'Jumlah minimal 1';
   if (v.quantity > v.maxQuantity) return `Stok tersedia hanya ${v.maxQuantity}`;
-  if (!isValidDateString(v.borrowDate) || !isValidDateString(v.dueDate)) return 'Tanggal harus format YYYY-MM-DD';
   return validateLoanDates(v.borrowDate, v.dueDate, v.today);
 }

@@ -93,6 +93,8 @@ test('validation: form barang menghasilkan payload bersih', () => {
 test('validation: form pinjam', () => {
   const v = { quantity: 1, maxQuantity: 2, borrowDate: '2026-11-04', dueDate: '2026-11-06', today: '2026-11-04' };
   assert.equal(validateBorrowForm(v), null);
+  // Layar pinjam mengirim borrowDate dari date picker sebagai datetime lokal
+  assert.equal(validateBorrowForm({ ...v, borrowDate: toDateTimeString(v.today) }), null);
   assert.match(validateBorrowForm({ ...v, quantity: 3 })!, /hanya 2/);
   assert.match(validateBorrowForm({ ...v, quantity: 0 })!, /minimal 1/);
   assert.match(validateBorrowForm({ ...v, dueDate: '2026-11-01' })!, /sebelum/);
